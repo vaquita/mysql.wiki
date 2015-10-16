@@ -1,5 +1,47 @@
-## mysql.Error
+## Introduction
+In an application connected to MariaDB/MySQL database server, an error can occur either on server or client side. Almost all the APIs, available through Go's database/sql package, return error. So, its critical for applications to check for its nil-ness on return.
 
+#### Unknown driver
+    if db, err := sql.Open("foo", dsn); err != nil {
+            fmt.Println(err)
+    }
+    // Output:
+    //sql: unknown driver "foo" (forgotten import?)
+
+#### Client error: connection failure
+    if err := db.Ping(); err != nil {
+            fmt.Println(err)
+    }
+    // Output:
+    // mysql: [9002] Can't connect to the server (dial tcp 127.0.0.1:16001: getsockopt: connection refused)
+
+#### Server error: test.t1 already exists
+    if _, err := db.Exec("CREATE TABLE test.t1(i INT)"); err != nil {
+            fmt.Println(err)
+    }
+    // Output:
+    // mysqld: [1050] (42S01) Table 't1' already exists
+
+As seen above, the error messages are prefixed appropriately and they give an idea about the source of their origin.
+
+Vaquita also provides APIs to access error code, SQLSTATE, message and time of error, individually. It can be done using type assertion.
+
+    if _, err = db.Exec("CREATE TABLE test.t1(i INT)"); err != nil {
+            /* check whether its a mysql.Error */
+            if e, ok := err.(*mysql.Error); ok {
+                    fmt.Println("Code     : ", e.Code())
+                    fmt.Println("SQLSTATE : ", e.SqlState())
+                    fmt.Println("Message  : ", e.Message())
+                    fmt.Println("When     : ", e.When())
+            } else {
+                    fmt.Println(err)
+            }
+    }
+    // Output:
+    // Code     :  1050
+    // SQLSTATE :  42S01
+    // Message  :  Table 't1' already exists
+    // When     :  2015-10-16 16:59:05.438575626 -0400 EDT
 
 ## List of errors
 |Code |Constant              | Message                                            |
@@ -20,3 +62,5 @@
 |9012 |ErrCursor             |Cursor is closed                                    |
 |9013 |ErrFile               |File operation failed (%s)                          |
 |9014 |ErrInvalidPacket      |Invalid/unexpected packet received                  |
+
+## How to handle warnings?
