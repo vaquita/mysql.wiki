@@ -64,7 +64,7 @@ Vaquita also provides APIs to access error code, SQLSTATE, message and time of e
 |9014 |ErrInvalidPacket      |Invalid/unexpected packet received                  |
 
 ## How to handle warnings?
-Go's sql interface does not provide any explicit mechanism to handle warnings. In Vaquita, by default, warnings are not reported. However, this behavior can be changed by setting _ReportWarings_ connection property. When set, if the execution of a statement results in warning(s), the execution function will return an error with code 0.
+Go's sql interface does not provide any explicit mechanism to handle warnings. In Vaquita, by default, warnings are not reported. However, this behavior can be changed by setting _ReportWarnings_ connection property. When set, if the execution of a statement results in warning(s), the execution function will return an error with code 0.
 
     dsn = "mysql://root@localhost:16001/test?ReportWarnings=true"
     ..skip..
