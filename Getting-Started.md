@@ -2,7 +2,7 @@
 
     dsn = "mysql://user:pass@localhost:3306/test"
 
-    if db, err = sql.Open("mysql", dsn); err != nil {
+    if db, err = sql.Open("vaquita", dsn); err != nil {
             fmt.Println("sql.Open() failed : ", err)
     } else if err = db.Ping(); err != nil {
             fmt.Println("db.Ping() failed : ", err)
