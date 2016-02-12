@@ -10,9 +10,12 @@ Binary log events can be read either by connecting to a master server or a binar
     dsn = "mysql://root@localhost:16001/test?BinlogSlaveId=100&BinlogDumpNonBlock=0"
 
     // Open a connection to the master server
-    if err = b.Connect(dsn); err != nil {
+    if err := b.Connect(dsn); err != nil {
             // error
     }
+
+    // Close the binary log handle/connection
+    defer b.Close()
 
     // Set the starting binary log file
     b.SetFile("nirbhay-VirtualBox-1-bin.000002")
@@ -21,13 +24,17 @@ Binary log events can be read either by connecting to a master server or a binar
     b.SetPosition(4)
 
     // Start the replication stream
-    if err = b.Begin(); err != nil {
+    if err := b.Begin(); err != nil {
             // error
     }
 
     // Get the next event
     for b.Next() {
-            re := b.RawEvent()
+            re, err := b.RawEvent()
+            if err != nil {
+                    // error
+            }
+
             switch re.Type() {
             case mysql.QUERY_EVENT:
                     ev := re.Event()
@@ -39,6 +46,3 @@ Binary log events can be read either by connecting to a master server or a binar
             default:
             }
     }
-
-    // Close the connection
-    b.Close()
