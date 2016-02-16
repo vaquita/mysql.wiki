@@ -65,6 +65,7 @@ Vaquita also provides APIs to access error code, SQLSTATE, message and time of e
 |9015 |ErrInvalidPropertyValue|Invalid value for property '%s' (%v)               |
 |9016 |ErrNetPacketTooLarge  |Got a packet bigger than MaxAllowedPacket           |
 |9017 |ErrNetPacketsOutOfOrder|Got packets out of order                           |
+|9018 |ErrEventChecksumFailure|Replication event checksum failed                  |
 
 
 ## How to handle warnings?
