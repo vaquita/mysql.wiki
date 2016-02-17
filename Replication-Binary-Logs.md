@@ -5,7 +5,7 @@ Vaquita provides a simple set of APIs to read replication events either via conn
 
 ## Read binary log events
 
-Binary log events can be read either by connecting to a master server or a binary log file.
+Binary log events can be read either by connecting to master server or binary log file. When read, after having parsed the header, events are initially stored as _RawEvents_. Using RawEvent, while information about event's header like name, size, type, etc. can be retrieved, its body remains unparsed. Specific events can then be parsed out of RawEvent. The mechanism of having an intermediate type (RawEvent) provides an option of delaying the parsing of events. Thus, it is not required to parse each and every event.
 
     dsn = "mysql://root@localhost:16001/test?BinlogSlaveId=100&BinlogDumpNonBlock=0"
 
@@ -46,3 +46,5 @@ Binary log events can be read either by connecting to a master server or a binar
             default:
             }
     }
+
+If _BinlogVerifyChecksum_ is set to true, the checksum of individual binary log events is verified and the result is returns by Binlog.RawEvent(). Also, if _BinlogDumpNonBlock_ is set to false, the connection blocks and waits for new events.
